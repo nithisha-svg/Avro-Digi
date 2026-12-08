@@ -1,6 +1,7 @@
 /* =========================================================
-   NUMBERS / ABOUT — glass stat cubes over a photo mosaic
-   (mirrors the reference "numbers" section)
+   WHO WE ARE / "THE NUMBERS"
+   Sticky scroll stage: photo grid, drifting giant title and
+   three glass stat cards staggered across a 7-column grid.
    ========================================================= */
 
 .numbers {
@@ -9,7 +10,6 @@
   color: var(--paper);
   overflow: clip;
   isolation: isolate;
-  padding-block: clamp(62px, 8vw, 116px) clamp(44px, 6vw, 78px);
 }
 
 .numbers::before {
@@ -19,8 +19,8 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(58% 68% at 94% -4%, rgba(143, 191, 255, 0.38), transparent 62%),
-    radial-gradient(52% 62% at -6% 104%, rgba(198, 249, 213, 0.22), transparent 66%);
+    radial-gradient(58% 68% at 94% -4%, rgba(143, 191, 255, 0.34), transparent 62%),
+    radial-gradient(52% 62% at -6% 104%, rgba(198, 249, 213, 0.2), transparent 66%);
 }
 
 .numbers .container {
@@ -28,72 +28,90 @@
   z-index: 2;
 }
 
+/* ---------------- lead ---------------- */
+
 .numbers__lead {
   display: grid;
-  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
-  gap: clamp(20px, 4vw, 64px);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: clamp(14px, 2.6vw, 40px);
+  row-gap: 28px;
   align-items: start;
+  padding-top: clamp(58px, 8vw, 110px);
 }
 
 .numbers__kicker {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding-top: 8px;
+  grid-column: 1 / span 5;
+  padding-top: clamp(16px, 1.8vw, 24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
 }
 
-.numbers__kicker-note {
-  font-size: 0.64rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(242, 242, 237, 0.5);
-  max-width: 22ch;
-  line-height: 1.8;
+.numbers__title {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  max-width: 18ch;
 }
 
-.numbers__intro {
-  max-width: 66ch;
-}
-
-.numbers__intro h2 {
-  margin-bottom: 20px;
-}
-
-.numbers__intro h2 em {
+.numbers__title em {
   font-style: normal;
   color: var(--mint);
 }
 
+.numbers__copy-col {
+  grid-column: 6 / -1;
+  margin-left: clamp(0px, 1.4vw, 20px);
+  padding-top: clamp(18px, 2vw, 30px);
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+}
+
 .numbers__copy {
-  margin-top: 12px;
-  color: rgba(242, 242, 237, 0.74);
-  font-size: 0.98rem;
-  line-height: 1.66;
-  max-width: 56ch;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(242, 242, 237, 0.76);
 }
 
 .numbers__copy--strong {
+  margin-bottom: 0;
   color: var(--paper);
   font-weight: 500;
 }
 
-/* ---- band with mosaic + glass cards ---- */
+/* ---------------- sticky stage ---------------- */
 
-.numbers__band {
+.numbers__stage {
+  --p: 0.5;
+  --in: 1;
+  --s: 0;
+  --card-w: clamp(230px, 25.7vw, 500px);
   position: relative;
-  margin-top: clamp(30px, 4vw, 54px);
-  min-height: clamp(470px, 48vw, 700px);
-  overflow: clip;
+  z-index: 1;
+  height: 240vh;
+  margin-top: clamp(30px, 4vw, 56px);
 }
 
+.numbers__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+}
+
+/* photo grid backdrop, slowly zooming with scroll */
 .numbers__mosaic {
   position: absolute;
-  inset: 0;
+  inset: -2%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 5px;
-  padding-inline: 5px;
+  gap: 4px;
+  transform: scale(calc(1.02 + var(--p) * 0.05)) translateY(calc((var(--p) - 0.5) * -3%));
+  will-change: transform;
 }
 
 .nshot {
@@ -106,110 +124,195 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.1s var(--ease);
 }
 
-.nshot:hover img {
-  transform: scale(1.035);
-}
-
-.numbers__band-inner {
-  position: relative;
-  z-index: 2;
-  min-height: inherit;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.numbers__ghost {
+.numbers__veil {
   position: absolute;
-  left: var(--gutter);
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-display);
-  font-size: clamp(3.2rem, 9.4vw, 8.4rem);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.42);
-  white-space: nowrap;
+  inset: 0;
   pointer-events: none;
-  z-index: 0;
-  animation: ghostDrift 20s ease-in-out infinite alternate;
+  background:
+    linear-gradient(180deg, rgba(6, 10, 16, 0.26), rgba(4, 12, 10, 0.44)),
+    radial-gradient(60% 50% at 72% 38%, transparent, rgba(8, 10, 16, 0.3));
 }
 
-@keyframes ghostDrift {
+/* giant drifting title */
+.numbers__marquee {
+  position: absolute;
+  left: clamp(18px, 3.4vw, 52px);
+  right: 0;
+  top: 52%;
+  z-index: 1;
+  overflow: hidden;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.numbers__marquee-track {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 15.4vw, 15rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+  animation: numbersTitle 150s linear infinite;
+}
+
+.numbers__marquee-track span {
+  padding-right: 0.3em;
+  background: linear-gradient(
+    90deg,
+    rgba(242, 242, 237, 0.9) 19%,
+    var(--mint) 34%,
+    rgba(242, 242, 237, 0.9) 72%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes numbersTitle {
   to {
-    transform: translate(3vw, -50%);
+    transform: translate3d(-33.3333%, 0, 0);
   }
 }
 
+/* ---------------- glass stat cards ---------------- */
+
 .number-cards {
-  position: relative;
-  width: 100%;
-  height: clamp(400px, 42vw, 600px);
+  --shift-x: clamp(0px, 10.3vw, 200px);
+  --stack-room: max(0px, calc(50svh - var(--header-h) - var(--card-w) * 0.5 - 20px));
+  --stack-up: min(8.31vw, var(--stack-room));
+  --stack-down: min(8.82vw, var(--stack-room));
+  --card-gap: clamp(18px, 3vw, 48px);
+  position: absolute;
+  inset: 0 var(--gutter);
+  z-index: 2;
+  margin: 0;
+  padding: 0;
   list-style: none;
-  margin-block: clamp(18px, 3vw, 32px);
+  transform-style: preserve-3d;
 }
 
 .number-card {
+  --thick: clamp(9px, 0.9vw, 14px);
   position: absolute;
-  width: 31%;
-  min-width: 250px;
-  height: 66%;
+  left: calc(var(--l0) * (1 - var(--s)) + var(--l1) * var(--s));
+  top: calc(var(--t0) * (1 - var(--s)) + var(--t1) * var(--s));
+  width: var(--card-w);
+  height: var(--card-w);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 7px;
-  padding: clamp(18px, 2vw, 28px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background:
-    linear-gradient(180deg, rgba(8, 14, 18, 0.04) 28%, rgba(4, 18, 18, 0.52) 100%),
-    linear-gradient(135deg, rgba(83, 79, 156, 0.72), rgba(1, 75, 67, 0.66));
-  -webkit-backdrop-filter: blur(15px) saturate(1.05);
-  backdrop-filter: blur(15px) saturate(1.05);
-  box-shadow:
-    0 34px 74px -34px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  border-radius: 3px;
-  z-index: 2;
-  transition:
-    transform 0.65s var(--ease),
-    background 0.45s var(--ease);
+  gap: clamp(4px, 0.5vw, 8px);
+  padding: clamp(16px, 2.5vw, 46px);
+  color: #fff;
+  transform-style: preserve-3d;
+  opacity: calc(0.2 + var(--in) * 0.8);
+  transform:
+    translate3d(
+      calc((var(--p) - 0.5) * var(--dx) * (1 - var(--s))),
+      calc((1 - var(--in)) * 46px + (var(--p) - 0.5) * var(--dy) * (1 - var(--s))),
+      0
+    )
+    rotate(calc((var(--r0) + (var(--p) - 0.5) * var(--pr)) * (1 - var(--s))))
+    rotateY(calc(var(--ry) * (1 - var(--s))));
+  will-change: transform;
 }
 
+/* glass front sits on its own layer so the 3D side faces stay crisp */
+.number-card__glass {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: linear-gradient(135deg, rgba(83, 79, 156, 0.74), rgba(1, 75, 67, 0.7));
+  -webkit-backdrop-filter: blur(16px) saturate(0.9);
+  backdrop-filter: blur(16px) saturate(0.9);
+  box-shadow:
+    0 34px 74px -34px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.number-card > span:not(.number-card__glass) {
+  z-index: 1;
+}
+
+/* extruded slab: right + bottom faces */
+.number-card::before,
+.number-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.number-card::before {
+  top: 2px;
+  bottom: -2px;
+  right: calc(var(--thick) * -1);
+  width: var(--thick);
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  border: 1px solid rgba(198, 249, 213, 0.3);
+  background: linear-gradient(180deg, rgba(83, 79, 156, 0.92), rgba(1, 75, 67, 0.95));
+}
+
+.number-card::after {
+  left: 2px;
+  right: -2px;
+  bottom: calc(var(--thick) * -1);
+  height: var(--thick);
+  transform-origin: center top;
+  transform: rotateX(-90deg);
+  border: 1px solid rgba(198, 249, 213, 0.22);
+  background: linear-gradient(90deg, rgba(30, 34, 64, 0.95), rgba(1, 40, 36, 0.95));
+}
+
+/* staggered fan → aligned row. --s spreads the cards apart on scroll */
 .number-card--1 {
-  left: 0;
-  top: 6%;
-  transform: perspective(1200px) rotateY(-8deg) rotateX(2deg);
+  --l0: calc(100% / 7 + var(--shift-x));
+  --l1: calc(50% - var(--card-w) * 1.5 - var(--card-gap));
+  --t0: calc(50% - var(--card-w) / 2);
+  --t1: calc(50% - var(--card-w) / 2);
+  z-index: 1;
+  --dx: -70px;
+  --dy: -150px;
+  --r0: -4deg;
+  --pr: -2deg;
+  --ry: -10deg;
 }
 
 .number-card--2 {
-  left: 33%;
-  top: 32%;
-  transform: perspective(1200px) rotateY(-4deg) rotateX(1deg);
+  --l0: calc(200% / 7 + var(--shift-x));
+  --l1: calc(50% - var(--card-w) * 0.5);
+  --t0: calc(50% - var(--card-w) / 2 + var(--stack-down));
+  --t1: calc(50% - var(--card-w) / 2);
+  z-index: 2;
+  --dx: 40px;
+  --dy: -40px;
+  --r0: 5deg;
+  --pr: 2deg;
+  --ry: -4deg;
 }
 
 .number-card--3 {
-  left: 66%;
-  top: 0;
-  transform: perspective(1200px) rotateY(0deg);
-}
-
-.number-card:hover {
-  transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(-6px);
-  background: linear-gradient(135deg, rgba(99, 94, 186, 0.74), rgba(1, 75, 67, 0.68));
+  --l0: calc(300% / 7 + var(--shift-x));
+  --l1: calc(50% + var(--card-w) * 0.5 + var(--card-gap));
+  --t0: calc(50% - var(--card-w) / 2 - var(--stack-up));
+  --t1: calc(50% - var(--card-w) / 2);
+  z-index: 3;
+  --dx: -30px;
+  --dy: -90px;
+  --r0: -3deg;
+  --pr: -1deg;
+  --ry: -7deg;
 }
 
 .number-card__idx {
   position: absolute;
-  top: 16px;
-  left: clamp(18px, 2vw, 28px);
+  top: clamp(16px, 2.2vw, 30px);
+  left: clamp(16px, 2.2vw, 30px);
   font-size: 0.58rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -218,7 +321,7 @@
 
 .number-card__value {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+  font-size: clamp(2.4rem, 7.35vw, 9rem);
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: -0.055em;
@@ -226,7 +329,7 @@
 }
 
 .number-card__value sup {
-  font-size: 0.4em;
+  font-size: 0.36em;
   vertical-align: super;
   color: var(--mint);
   letter-spacing: 0;
@@ -236,22 +339,51 @@
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: #fff;
 }
 
 .number-card__note {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.66);
   max-width: 30ch;
 }
 
-/* ---- foot ---- */
+/* progress HUD */
+.numbers__hud {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(16px, 2.2vw, 26px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(242, 242, 237, 0.72);
+}
+
+.numbers__progress {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.numbers__progress i {
+  position: absolute;
+  inset: 0;
+  background: var(--mint);
+  transform-origin: left center;
+  transform: scaleX(var(--p));
+}
+
+/* ---------------- foot ---------------- */
 
 .numbers__foot {
-  margin-top: clamp(26px, 4vw, 46px);
-  padding-top: clamp(22px, 3vw, 32px);
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-block: clamp(36px, 5vw, 64px) clamp(44px, 6vw, 76px);
 }
 
 .numbers__mv {
@@ -264,7 +396,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  margin: 0 0 10px;
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -273,6 +405,7 @@
 }
 
 .numbers-mv p {
+  margin: 0;
   font-size: 0.95rem;
   line-height: 1.6;
   color: rgba(242, 242, 237, 0.78);
@@ -286,13 +419,15 @@
   letter-spacing: 0.1em;
 }
 
-/* ---- responsive ---- */
+/* ---------------- responsive ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .numbers__stage {
+    --s: 1;
+  }
+}
 
 @media (max-width: 1180px) {
-  .number-card {
-    width: 32%;
-    min-width: 0;
-  }
   .number-card__note {
     display: none;
   }
@@ -301,36 +436,82 @@
 @media (max-width: 960px) {
   .numbers__lead {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    padding-top: 48px;
   }
-  .numbers__kicker {
-    gap: 12px;
-    padding-top: 0;
+
+  .numbers__kicker,
+  .numbers__copy-col {
+    grid-column: 1 / -1;
   }
-  .numbers__band {
-    min-height: 0;
-    margin-top: 28px;
+
+  .numbers__copy-col {
+    margin-left: 0;
   }
-  .numbers__mosaic {
-    position: relative;
-    height: clamp(200px, 46vw, 320px);
-    padding-inline: 0;
+
+  .numbers__title {
+    max-width: 24ch;
   }
-  .numbers__band-inner {
-    min-height: 0;
-    display: block;
-    padding-inline: var(--gutter);
-  }
-  .numbers__ghost {
+
+  .numbers__hud {
     display: none;
   }
-  .number-cards {
+
+  .numbers__mv {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* below 720 the pinned stage becomes a simple stacked flow */
+@media (max-width: 720px) {
+  .numbers__stage {
     height: auto;
-    margin-top: 16px;
+  }
+
+  .numbers__sticky {
+    position: relative;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 26px;
+    perspective: none;
+  }
+
+  .numbers__mosaic {
+    position: relative;
+    inset: auto;
+    height: clamp(220px, 48vw, 340px);
+    transform: none;
+  }
+
+  .numbers__veil {
+    display: none;
+  }
+
+  .numbers__marquee {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    transform: none;
+    margin-top: 8px;
+  }
+
+  .numbers__marquee-track {
+    font-size: clamp(3.4rem, 13vw, 6rem);
+    animation-duration: 60s;
+  }
+
+  .number-cards {
+    position: relative;
+    inset: auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+    padding-inline: var(--gutter);
   }
+
   .number-card {
     position: relative;
     left: auto !important;
@@ -338,10 +519,11 @@
     width: 100%;
     height: auto;
     min-height: 190px;
+    opacity: 1;
     transform: none !important;
   }
-  .numbers__mv {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+
+  .number-card__note {
+    display: block;
   }
 }

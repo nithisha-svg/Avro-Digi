@@ -11,7 +11,7 @@ const CUBES = [
   {
     id: "hero-cube-1",
     size: 240,
-    style: { right: "2%", top: "16%" },
+    style: { right: "6%", top: "10%" },
     imgs: ["/img/i-1092644.jpg", "/img/f-590016.jpg", "/img/e-3861969.jpg", "/img/a-3184291.jpg"],
     dur: "26s",
     delay: "0s",
@@ -20,7 +20,7 @@ const CUBES = [
   {
     id: "hero-cube-2",
     size: 118,
-    style: { right: "30%", top: "36%" },
+    style: { right: "34%", top: "40%" },
     imgs: ["/img/h-196644.jpg", "/img/l-1181675.jpg", "/img/k-3184433.jpg", "/img/g-265087.jpg"],
     dur: "34s",
     delay: "-6s",
@@ -29,7 +29,7 @@ const CUBES = [
   {
     id: "hero-cube-3",
     size: 200,
-    style: { right: "3%", bottom: "26%" },
+    style: { right: "6%", bottom: "26%" },
     imgs: ["/img/g-265087.jpg", "/img/d-3183150.jpg", "/img/b-3184465.jpg", "/img/f-590016.jpg"],
     dur: "30s",
     delay: "-12s",
@@ -38,7 +38,7 @@ const CUBES = [
   {
     id: "hero-cube-4",
     size: 108,
-    style: { right: "44%", bottom: "30%" },
+    style: { right: "34%", bottom: "28%" },
     imgs: ["/img/l-1181675.jpg", "/img/i-1092644.jpg", "/img/c-3184418.jpg", "/img/h-196644.jpg"],
     dur: "22s",
     delay: "-3s",
@@ -47,7 +47,7 @@ const CUBES = [
   {
     id: "hero-cube-5",
     size: 84,
-    style: { right: "18%", bottom: "6%" },
+    style: { right: "6%", bottom: "6%" },
     imgs: ["/img/e-3861969.jpg", "/img/k-3184433.jpg", "/img/a-3184291.jpg", "/img/i-1092644.jpg"],
     dur: "19s",
     delay: "-8s",
@@ -55,16 +55,18 @@ const CUBES = [
   },
 ];
 
-function ImageCube({ cube, inline = false }) {
+function ImageCube({ cube, inline = false, index = 0 }) {
   const style = {
     "--s": `${cube.size}px`,
     "--dur": cube.dur,
     "--delay": cube.delay,
     "--depth": inline ? 0 : cube.depth,
+    "--enter-delay": inline ? "0s" : `${index * 0.12}s`,
     ...(inline ? {} : cube.style),
   };
   return (
     <div className={`icube ${inline ? "icube--inline" : ""}`} style={style}>
+      <span className="icube__shadow" aria-hidden="true" />
       <div className="icube__inner">
         {[0, 1, 2, 3].map((i) => (
           <div className="icube__face" style={{ "--i": i }} key={i}>
@@ -114,9 +116,43 @@ export default function Hero() {
       </div>
 
       <div className="hero__field" aria-hidden="true" ref={fieldRef}>
-        {CUBES.map((cube) => (
-          <ImageCube cube={cube} key={cube.id} />
+        {CUBES.map((cube, i) => (
+          <ImageCube cube={cube} index={i} key={cube.id} />
         ))}
+
+        <div className="hero__badge">
+          <svg viewBox="0 0 200 200" role="presentation">
+            <defs>
+              <path
+                id="hero-badge-path"
+                d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"
+              />
+            </defs>
+            <circle
+              cx="100"
+              cy="100"
+              r="74"
+              fill="none"
+              stroke="currentColor"
+              strokeOpacity="0.28"
+              strokeDasharray="1.5 7"
+            />
+            <circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" strokeOpacity="0.16" />
+            <text fill="currentColor" fontSize="9" letterSpacing="3.2" fontWeight="500">
+              <textPath href="#hero-badge-path">
+                NEXO · CREATIVE DIGITAL STUDIO · INDIA ·
+              </textPath>
+            </text>
+            <g transform="translate(100 100)">
+              <path
+                d="M0,-13 C1.1,-4.9 4.9,-1.1 13,0 C4.9,1.1 1.1,4.9 0,13 C-1.1,4.9 -4.9,1.1 -13,0 C-4.9,-1.1 -1.1,-4.9 0,-13Z"
+                fill="currentColor"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <span className="hero__cross" />
       </div>
 
       <div className="container hero__inner">

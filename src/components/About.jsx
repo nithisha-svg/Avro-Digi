@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Icon } from "./ui.jsx";
 
 const STATS = [
@@ -31,18 +32,45 @@ const IMAGES = [
 ];
 
 export default function About() {
+  const stageRef = useRef(null);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      const entrance = 1 - Math.pow(1 - Math.min(1, p / 0.34), 2);
+      const spread = Math.min(1, Math.max(0, (p - 0.04) / 0.6));
+      const spreadEased = spread * spread * (3 - 2 * spread);
+      el.style.setProperty("--p", p.toFixed(4));
+      el.style.setProperty("--in", entrance.toFixed(4));
+      el.style.setProperty("--s", spreadEased.toFixed(4));
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   return (
     <section className="numbers" id="about">
       <div className="container numbers__lead">
         <div className="numbers__kicker">
           <p className="kicker kicker--light">02 — Who We Are</p>
-          <span className="numbers__kicker-note">A creative studio for ambitious brands</span>
-        </div>
-
-        <div className="numbers__intro">
-          <h2 className="h2">
+          <h2 className="numbers__title">
             Creativity Meets <em>Digital Excellence.</em>
           </h2>
+        </div>
+
+        <div className="numbers__copy-col">
           <p className="numbers__copy">
             At NEXO, we believe every brand has the potential to make a difference. We are a
             passionate team of creative thinkers and digital strategists dedicated to helping
@@ -59,23 +87,30 @@ export default function About() {
         </div>
       </div>
 
-      <div className="numbers__band">
-        <div className="numbers__mosaic" aria-hidden="true">
-          {IMAGES.map((src, i) => (
-            <figure className="nshot" key={src}>
-              <img src={src} alt="" loading="lazy" />
-            </figure>
-          ))}
-        </div>
+      <div className="numbers__stage" ref={stageRef}>
+        <div className="numbers__sticky">
+          <div className="numbers__mosaic" aria-hidden="true">
+            {IMAGES.map((src) => (
+              <figure className="nshot" key={src}>
+                <img src={src} alt="" loading="lazy" />
+              </figure>
+            ))}
+          </div>
 
-        <div className="numbers__band-inner">
-          <span className="numbers__ghost" aria-hidden="true">
-            The Numbers
-          </span>
+          <div className="numbers__veil" aria-hidden="true" />
+
+          <div className="numbers__marquee" aria-hidden="true">
+            <div className="numbers__marquee-track">
+              <span>The Numbers</span>
+              <span>The Numbers</span>
+              <span>The Numbers</span>
+            </div>
+          </div>
 
           <ul className="number-cards">
             {STATS.map((s, i) => (
               <li className={`number-card number-card--${i + 1}`} key={s.label}>
+                <span className="number-card__glass" aria-hidden="true" />
                 <span className="number-card__idx">
                   0{i + 1} / 0{STATS.length}
                 </span>
@@ -88,6 +123,14 @@ export default function About() {
               </li>
             ))}
           </ul>
+
+          <div className="numbers__hud" aria-hidden="true">
+            <span className="mono">The Numbers</span>
+            <span className="numbers__progress">
+              <i />
+            </span>
+            <span className="mono">Scroll</span>
+          </div>
         </div>
       </div>
 

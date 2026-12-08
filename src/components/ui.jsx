@@ -15,6 +15,12 @@ const PATHS = {
       <path d="M13 5.5 19.5 12 13 18.5" />
     </>
   ),
+  left: (
+    <>
+      <path d="M20 12H5" />
+      <path d="M11 5.5 4.5 12 11 18.5" />
+    </>
+  ),
   down: (
     <>
       <path d="M12 4v16" />
@@ -336,6 +342,39 @@ export function useTilt(ref, strength = 8) {
 
 /* ---------------- preloader ---------------- */
 
+const PRELOADER_CUBES = [
+  { s: 56, x: -116, y: 50, z: 40, c: "var(--indigo)", d: 0 },
+  { s: 32, x: 92, y: -34, z: -36, c: "var(--mint)", d: 0.14 },
+  { s: 22, x: 128, y: 68, z: 70, c: "var(--sky)", d: 0.24 },
+  { s: 40, x: -48, y: -72, z: -18, c: "var(--teal)", d: 0.08 },
+  { s: 18, x: 38, y: 100, z: 16, c: "var(--paper)", d: 0.2 },
+];
+
+const PRE_FACES = ["front", "back", "right", "left", "top", "bottom"];
+
+function PreCube({ cube }) {
+  return (
+    <span
+      className="pcube"
+      aria-hidden="true"
+      style={{
+        "--s": `${cube.s}px`,
+        "--x": `${cube.x}px`,
+        "--y": `${cube.y}px`,
+        "--z": `${cube.z}px`,
+        "--c": cube.c,
+        "--d": `${cube.d}s`,
+      }}
+    >
+      <span className="pcube__spin">
+        {PRE_FACES.map((f) => (
+          <i className={`pcube__face pcube__face--${f}`} key={f} />
+        ))}
+      </span>
+    </span>
+  );
+}
+
 export function Preloader({ onDone }) {
   const [pct, setPct] = useState(0);
   const [done, setDone] = useState(false);
@@ -344,7 +383,7 @@ export function Preloader({ onDone }) {
   useEffect(() => {
     let raf = 0;
     let start = 0;
-    const duration = 1500;
+    const duration = 2800;
 
     const tick = (t) => {
       if (!start) start = t;
@@ -368,9 +407,25 @@ export function Preloader({ onDone }) {
 
   return (
     <div className={`preloader ${done ? "is-done" : ""}`} role="status" aria-live="polite">
+      <div className="preloader__cubes">
+        {PRELOADER_CUBES.map((cube, i) => (
+          <PreCube cube={cube} key={i} />
+        ))}
+      </div>
+
       <div className="preloader__inner">
         <div className="preloader__mark">
-          Avro<em>.</em>
+          <span className="preloader__word">
+            {"Avro".split("").map((ch, i) => (
+              <span className="preloader__glyph" style={{ "--d": `${i * 0.045}s` }} key={`${ch}${i}`}>
+                <span className="preloader__glyph-face">{ch}</span>
+                <span className="preloader__glyph-face preloader__glyph-face--back" aria-hidden="true">
+                  {ch}
+                </span>
+              </span>
+            ))}
+          </span>
+          <em>.</em>
         </div>
         <div className="preloader__bar">
           <i style={{ transform: `scaleX(${pct / 100})` }} />
